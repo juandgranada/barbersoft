@@ -5,14 +5,14 @@ import java.time.LocalDateTime;
 
 public class ReservaListadoResponse {
 
-    private Long id;
-    private String codigoReserva;
-    private String nombreCliente;
-    private String nombreBarbero;
-    private LocalDateTime fechaInicio;
-    private LocalDateTime fechaFin;
-    private BigDecimal total;
-    private String estado;
+    private final Long id;
+    private final String codigoReserva;
+    private final String nombreCliente;
+    private final String nombreBarbero;
+    private final LocalDateTime fechaInicio;
+    private final LocalDateTime fechaFin;
+    private final BigDecimal total;
+    private final String estado;
 
     public ReservaListadoResponse(
             Long id,

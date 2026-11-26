@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { CalendarDays } from 'lucide-react'
 import { cambiarEstadoReserva, getReservas } from '@/api/reservasApi'
 import { getBarberos } from '@/api/barberosApi'
@@ -14,7 +14,7 @@ export default function ReservasPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true); setError('')
     try {
       const params = Object.fromEntries(Object.entries(filters).filter(([, value]) => value))
@@ -22,9 +22,9 @@ export default function ReservasPage() {
       setReservas(reservasResponse.data); setBarberos(barberosResponse.data)
     } catch (errorValue) { setError(getErrorMessage(errorValue)) }
     finally { setLoading(false) }
-  }
+  }, [filters])
 
-  useEffect(() => { load() }, [])
+  useEffect(() => { load() }, [load])
 
   const updateState = async (id, estado) => {
     try { await cambiarEstadoReserva(id, estado); await load() } catch (errorValue) { setError(getErrorMessage(errorValue)) }
