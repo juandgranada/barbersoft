@@ -1,16 +1,18 @@
 package com.barbersoft.barbersoft.service;
 
-import com.barbersoft.barbersoft.dto.AsignacionServicioRequest;
-import com.barbersoft.barbersoft.entity.Barbero;
-import com.barbersoft.barbersoft.entity.Servicio;
-import com.barbersoft.barbersoft.entity.BarberoServicio;
-import com.barbersoft.barbersoft.repository.BarberoRepository;
-import com.barbersoft.barbersoft.repository.ServicioRepository;
-import com.barbersoft.barbersoft.repository.BarberoServicioRepository;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.barbersoft.barbersoft.dto.AsignacionServicioRequest;
+import com.barbersoft.barbersoft.entity.Barbero;
+import com.barbersoft.barbersoft.entity.BarberoServicio;
+import com.barbersoft.barbersoft.entity.Servicio;
+import com.barbersoft.barbersoft.repository.BarberoRepository;
+import com.barbersoft.barbersoft.repository.BarberoServicioRepository;
+import com.barbersoft.barbersoft.repository.ServicioRepository;
 
 @Service
 public class AsignacionServicioService {
@@ -83,5 +85,42 @@ public class AsignacionServicioService {
         asignacion.setActivo(true);
 
         return barberoServicioRepository.save(asignacion);
+    }
+
+    public List<BarberoServicio> listarPorBarbero(Long barberoId) {
+        if (barberoId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Debe proporcionar el ID del barbero"
+            );
+        }
+
+        if (!barberoRepository.existsById(barberoId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "El barbero no existe"
+            );
+        }
+
+        return barberoServicioRepository.findByBarberoIdAndActivoTrue(barberoId);
+    }
+
+    public void desasignarServicio(Long barberoId, Long servicioId) {
+        if (barberoId == null || servicioId == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Debe proporcionar el ID del barbero y del servicio"
+            );
+        }
+
+        BarberoServicio asignacion = barberoServicioRepository
+                .findByBarberoIdAndServicioIdAndActivoTrue(barberoId, servicioId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "El servicio no está asignado a este barbero"
+                ));
+
+        asignacion.setActivo(false);
+        barberoServicioRepository.save(asignacion);
     }
 }

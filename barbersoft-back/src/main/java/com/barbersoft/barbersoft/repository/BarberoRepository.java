@@ -1,7 +1,6 @@
 package com.barbersoft.barbersoft.repository;
 
 import com.barbersoft.barbersoft.entity.Barbero;
-import com.barbersoft.barbersoft.entity.Servicio;
 
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;

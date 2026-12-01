@@ -6,24 +6,24 @@ import java.util.List;
 
 public class ReservaDetalleResponse {
 
-    private Long id;
-    private String codigoReserva;
-    private String estado;
+    private final Long id;
+    private final String codigoReserva;
+    private final String estado;
 
-    private String nombreCliente;
-    private String telefonoCliente;
-    private String emailCliente;
+    private final String nombreCliente;
+    private final String telefonoCliente;
+    private final String emailCliente;
 
-    private Long barberoId;
-    private String nombreBarbero;
+    private final Long barberoId;
+    private final String nombreBarbero;
 
-    private LocalDateTime fechaInicio;
-    private LocalDateTime fechaFin;
+    private final LocalDateTime fechaInicio;
+    private final LocalDateTime fechaFin;
 
-    private BigDecimal total;
-    private String observaciones;
+    private final BigDecimal total;
+    private final String observaciones;
 
-    private List<ReservaServicioDetalleResponse> servicios;
+    private final List<ReservaServicioDetalleResponse> servicios;
 
     public ReservaDetalleResponse(
             Long id,
